@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ebook Hướng Dẫn Sử Dụng — Sổ Quỹ Lớp 9B (1999 - 2023)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf5e8;
+      --bg-soft: #fdfaf2;
+      --surface: #ffffff;
+      --surface-warm: #fffdf7;
+      --border: #e9dec5;
+      --border-soft: #f1e8d6;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --primary: #9a6714;
+      --primary-dark: #784f0d;
+      --primary-soft: #fef3c7;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --sky: #0284c7;
+      --sky-soft: #e0f2fe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --radius: 20px;
+      --shadow: 0 10px 30px -12px rgba(120, 79, 13, 0.14);
+      --font-scale: 1;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #fff8e7 0%, var(--bg) 55%, #f5ecd8 100%);
+      color: var(--text);
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Reading progress bar */
+    #readProgress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #d97706, var(--emerald));
+      z-index: 100;
+      transition: width 0.12s ease-out;
+    }
+
+    /* Top Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(253, 250, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-icon {
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #c4871e);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px;
+      box-shadow: 0 4px 12px rgba(154, 103, 20, 0.28);
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 14px; line-height: 1.2; color: #0f172a; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--primary-soft); border-color: #d4b476; color: var(--primary-dark); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #b67a19);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(154, 103, 20, 0.25);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; }
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff;
+      border-color: transparent;
+    }
+    .btn-emerald:hover { background: #047857; color: #fff; }
+    .font-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .font-group button {
+      border: 0;
+      background: transparent;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .font-group button:hover { background: var(--primary-soft); color: var(--primary-dark); }
+    .font-group button + button { border-left: 1px solid var(--border-soft); }
+
+    /* Hero Banner */
+    .hero {
+      max-width: 1220px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #2b1d07 0%, #5c3c0c 52%, #9a6714 100%);
+      color: #fffdf7;
+      border-radius: 26px;
+      padding: 28px 28px 24px;
+      box-shadow: 0 18px 40px -16px rgba(68, 43, 6, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -60px; top: -60px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254, 243, 199, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #fde68a;
+    }
+    .hero h1 {
+      margin: 12px 0 8px;
+      font-size: clamp(22px, 3.2vw, 32px);
+      line-height: 1.25;
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0 0 18px;
+      max-width: 720px;
+      color: rgba(255, 253, 247, 0.88);
+      font-size: 14px;
+    }
+
+    /* Role Switcher + Search Bar */
+    .controls-bar {
+      max-width: 1220px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+    }
+    .controls-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .role-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .role-tab {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 13px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .role-tab:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .role-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(154, 103, 20, 0.25);
+    }
+    .role-tab.active[data-role="member"] { background: var(--emerald); border-color: var(--emerald); box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25); }
+    .role-tab.active[data-role="treasurer"] { background: #7c2d12; border-color: #7c2d12; }
+    .role-tab.active[data-role="faq"] { background: var(--sky); border-color: var(--sky); }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 340px;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 9px 34px 9px 36px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+    }
+    .search-wrap input:focus { border-color: var(--primary); background: #fff; }
+    .search-icon {
+      position: absolute;
+      left: 11px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    #clearSearchBtn {
+      position: absolute;
+      right: 8px; top: 50%;
+      transform: translateY(-50%);
+      border: 0; background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 14px;
+      display: none;
+    }
+
+    /* Main 2-Column Ebook Layout */
+    .layout {
+      max-width: 1220px;
+      margin: 20px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 74px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 94px);
+      overflow-y: auto;
+    }
+    .toc-group-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 14px 8px 6px;
+    }
+    .toc-group-title:first-child { margin-top: 2px; }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+      margin-bottom: 2px;
+    }
+    .toc-link:hover { background: var(--bg-soft); color: var(--primary-dark); }
+    .toc-link.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+    .toc-num {
+      width: 22px; height: 22px;
+      border-radius: 8px;
+      font-size: 11px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .toc-num.m { background: var(--emerald-soft); color: #065f46; }
+    .toc-num.t { background: #ffedd5; color: #9a3412; }
+    .toc-num.f { background: var(--sky-soft); color: #075985; }
+
+    /* Content Chapters */
+    .content { display: flex; flex-direction: column; gap: 20px; }
+
+    .part-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .part-divider.member {
+      background: linear-gradient(90deg, #ecfdf5, #f0fdf4);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+    .part-divider.treasurer {
+      background: linear-gradient(90deg, #fff7ed, #fef3c7);
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+    }
+    .part-divider.faq {
+      background: linear-gradient(90deg, #f0f9ff, #e0f2fe);
+      border: 1px solid #bae6fd;
+      color: #075985;
+    }
+
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 84px;
+    }
+    .chapter-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .chapter-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .tag-member { background: var(--emerald-soft); color: #065f46; }
+    .tag-treasurer { background: #ffedd5; color: #9a3412; }
+    .tag-faq { background: var(--sky-soft); color: #075985; }
+    .chapter h2 {
+      margin: 8px 0 6px;
+      font-size: clamp(18px, 2.2vw, 22px);
+      line-height: 1.3;
+      color: #0f172a;
+    }
+    .chapter-lead {
+      margin: 0 0 16px;
+      color: var(--text-muted);
+      font-size: 0.94em;
+    }
+
+    /* Step List */
+    .steps {
+      list-style: none;
+      margin: 14px 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .steps li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 11px 14px;
+    }
+    .step-no {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-no.m { background: var(--emerald); }
+    .step-no.t { background: #b45309; }
+
+    /* Callout boxes */
+    .callout {
+      border-radius: 16px;
+      padding: 13px 16px;
+      margin: 14px 0;
+      font-size: 0.92em;
+      border: 1px solid transparent;
+    }
+    .callout.tip { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .callout.warn { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+    .callout.info { background: #f0f9ff; border-color: #bae6fd; color: #0c4a6e; }
+
+    /* Realistic Miniature UI Mockups (matching actual Web App screens) */
+    .mockup-frame {
+      margin: 16px 0;
+      background: #f8f2e4;
+      border: 1px solid #e5d8bc;
+      border-radius: 20px;
+      padding: 14px;
+    }
+    .mockup-caption {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mock-card {
+      background: #fff;
+      border: 1px solid #ece3cf;
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .mock-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .mock-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .mock-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .mock-kpi {
+      background: #fff;
+      border: 1px solid #e7decb;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .mock-kpi-lbl { font-size: 10px; font-weight: 800; color: #64748b; text-transform: uppercase; }
+    .mock-kpi-val { font-size: 15px; font-weight: 800; margin-top: 3px; }
+    .mock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .pill-green { background: #d1fae5; color: #065f46; }
+    .pill-amber { background: #fef3c7; color: #92400e; }
+    .pill-orange { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+    .pill-rose { background: #ffe4e6; color: #be123c; }
+    .pill-gold { background: #9a6714; color: #fff; }
+    .pill-slate { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+    .mock-rsvp {
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%);
+      border: 1.5px solid #6ee7b7;
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .mock-inkind {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-top: 10px;
+    }
+    .mock-years {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .mock-year-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #dbe2ea;
+    }
+    .mock-year-pill.locked {
+      background: #ffe4e6;
+      color: #be123c;
+      border-color: #fda4af;
+    }
+
+    /* FAQ Accordion */
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--bg-soft);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .faq-q:hover { background: #fff8e7; }
+    .faq-a {
+      display: none;
+      padding: 0 16px 14px;
+      font-size: 0.93em;
+      color: #334155;
+      border-top: 1px solid var(--border-soft);
+      background: #fff;
+      padding-top: 12px;
+    }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-chevron { transition: transform 0.18s ease; font-size: 12px; color: var(--primary); }
+
+    /* Mobile TOC button & drawer */
+    #mobileTocBtn { display: none; }
+    .hidden-block { display: none !important; }
+    .empty-search {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 22px;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 20px; right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 120;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      max-width: 1220px;
+      margin: 0 auto 36px;
+      padding: 0 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 285px;
+        max-height: 100vh;
+        border-radius: 0 22px 22px 0;
+        z-index: 90;
+        transform: translateX(-105%);
+        transition: transform 0.22s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      #mobileTocBtn { display: inline-flex; }
+      #tocBackdrop {
+        position: fixed; inset: 0;
+        background: rgba(15, 23, 42, 0.45);
+        z-index: 80;
+        display: none;
+      }
+      #tocBackdrop.show { display: block; }
+      .chapter { padding: 18px 16px; }
+      .mock-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mock-grid-3 { grid-template-columns: 1fr; }
+      .mock-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Print / Save PDF mode */
+    @media print {
+      body { background: #fff; font-size: 12pt; }
+      #readProgress, .topbar, .controls-bar, .sidebar, #tocBackdrop, #toast, .no-print { display: none !important; }
+      .layout { display: block; margin: 0; padding: 0; max-width: 100%; }
+      .hero { margin: 0 0 16px; padding: 0; max-width: 100%; }
+      .hero-card { background: #fff !important; color: #0f172a !important; border: 2px solid #9a6714; box-shadow: none; }
+      .hero p { color: #334155 !important; }
+      .hero-badge { background: #fef3c7 !important; color: #784f0d !important; border-color: #d97706 !important; }
+      .chapter { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px; }
+      .hidden-block { display: block !important; }
+      .faq-a { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="readProgress"></div>
+  <div id="tocBackdrop" onclick="toggleMobileToc(false)"></div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <div class="brand-icon" style="overflow:hidden;padding:0;"><img src="logo-9b.png" alt="Logo 9B" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentNode.textContent='9B';" /></div>
+        <div>
+          <div class="brand-title">Ebook Hướng Dẫn Sổ Quỹ Lớp 9B</div>
+          <div class="brand-sub">Niên khóa 1999 – 2023 • Trường Quảng Minh II • Chuẩn v9.4.4</div>
+        </div>
+      </a>
+
+      <div class="top-actions">
+        <button type="button" id="mobileTocBtn" class="btn" onclick="toggleMobileToc(true)">☰ Mục lục</button>
+        <div class="font-group" title="Chỉnh cỡ chữ cho dễ đọc">
+          <button type="button" onclick="adjustFont(-0.08)">A-</button>
+          <button type="button" onclick="resetFont()">A</button>
+          <button type="button" onclick="adjustFont(0.08)">A+</button>
+        </div>
+        <button type="button" class="btn" onclick="shareEbookLink()">🔗 Copy link Zalo</button>
+        <button type="button" class="btn" onclick="window.print()">🖨️ In / Lưu PDF</button>
+        <a href="https://bienthuy2018.github.io/quangminh9b/" target="_blank" rel="noopener" class="btn btn-primary">↗ Mở Sổ Quỹ 9B</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="hero">
+    <div class="hero-card">
+      <span class="hero-badge">📘 Cẩm nang sử dụng chính thức • Siêu nhẹ • Đọc mượt trên Điện thoại & Máy tính</span>
+      <h1>Hướng Dẫn Sử Dụng Web App Sổ Quỹ Lớp 9B</h1>
+      <p>Tài liệu tách riêng rõ ràng thành <strong>2 phần độc lập</strong>: dành cho <strong>Thành viên lớp</strong> (xem quỹ, quét QR đóng quỹ, đăng ký Họp lớp) và dành cho <strong>Thủ quỹ / Ban liên lạc</strong> (thu chi, ma trận nhiều năm, thăm hỏi, SePay tự động, xuất báo cáo PDF).</p>
+      <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-emerald" onclick="switchRole('member')">🎓 Xem ngay phần Thành viên (3 phút)</button>
+        <button type="button" class="btn" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.3);" onclick="switchRole('treasurer')">🔑 Xem ngay phần Thủ quỹ & BLL</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Role Switcher + Search -->
+  <section class="controls-bar">
+    <div class="controls-box">
+      <div class="role-tabs" role="tablist">
+        <button type="button" class="role-tab active" data-role="all" onclick="switchRole('all')">📚 Tất cả (Đầy đủ)</button>
+        <button type="button" class="role-tab" data-role="member" onclick="switchRole('member')">🎓 Dành cho Thành viên</button>
+        <button type="button" class="role-tab" data-role="treasurer" onclick="switchRole('treasurer')">🔑 Dành cho Thủ quỹ</button>
+        <button type="button" class="role-tab" data-role="faq" onclick="switchRole('faq')">❓ Hỏi đáp nhanh (FAQ)</button>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="ebookSearch" oninput="applySearch()" placeholder="Tìm nhanh: QR, thăm ốm, khóa sổ, PDF..." />
+        <button type="button" id="clearSearchBtn" onclick="clearSearch()" title="Xóa tìm kiếm">✕</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Layout -->
+  <div class="layout">
+    <!-- Left Sidebar TOC -->
+    <aside id="sidebarToc" class="sidebar">
+      <div class="toc-group-title" data-toc-group="member">Phần I • Thành viên lớp</div>
+      <a class="toc-link" data-toc-role="member" href="#ch-m1"><span class="toc-num m">1</span>Mở app & Xác thực SĐT</a>
+      <a class="toc-link" data-toc-role="member" href="#ch-m2"><span class="toc-num m">2</span>Xem Tổng quan & Họp lớp RSVP</a>
+      <a class="toc-link" data-toc-role="member" href="#ch-m3"><span class="toc-num m">3</span>Đóng quỹ qua VietQR & Tra cứu</a>
+      <a class="toc-link" data-toc-role="member" href="#ch-m4"><span class="toc-num m">4</span>Danh bạ, Thăm hỏi & Nội quy</a>
+
+      <div class="toc-group-title" data-toc-group="treasurer">Phần II • Thủ quỹ & BLL</div>
+      <a class="toc-link" data-toc-role="treasurer" href="#ch-t1"><span class="toc-num t">5</span>Mở khóa Thủ quỹ & Cài đặt</a>
+      <a class="toc-link" data-toc-role="treasurer" href="#ch-t2"><span class="toc-num t">6</span>Ghi Thu–Chi & Tài trợ hiện vật</a>
+      <a class="toc-link" data-toc-role="treasurer" href="#ch-t3"><span class="toc-num t">7</span>Hiếu hỷ, Thăm hỏi & Trừ quỹ</a>
+      <a class="toc-link" data-toc-role="treasurer" href="#ch-t4"><span class="toc-num t">8</span>Ma trận nhiều năm & In PDF</a>
+      <a class="toc-link" data-toc-role="treasurer" href="#ch-t5"><span class="toc-num t">9</span>Chia Bill, SePay & Khóa sổ năm</a>
+
+      <div class="toc-group-title" data-toc-group="faq">Phần III • Hỏi đáp</div>
+      <a class="toc-link" data-toc-role="faq" href="#ch-faq"><span class="toc-num f">?</span>10 Tình huống hay gặp</a>
+    </aside>
+
+    <!-- Main Chapters -->
+    <main class="content">
+      <div id="emptySearchBox" class="empty-search">
+        Không tìm thấy mục nào khớp với từ khóa bạn nhập. Thử gõ ngắn hơn như <strong>QR</strong>, <strong>thăm ốm</strong>, <strong>khóa sổ</strong>, <strong>PDF</strong>...
+      </div>
+
+      <!-- ================= PHẦN I: THÀNH VIÊN ================= -->
+      <div class="part-divider member" data-role-block="member">
+        🎓 PHẦN I — HƯỚNG DẪN DÀNH CHO THÀNH VIÊN LỚP 9B (CHẾ ĐỘ XEM & TƯƠNG TÁC)
+      </div>
+
+      <!-- Chương 1 -->
+      <article id="ch-m1" class="chapter" data-role-block="member">
+        <div class="chapter-head">
+          <span class="chapter-tag tag-member">Thành viên • Chương 1</span>
+          <span style="font-size:12px;color:#64748b;font-weight:700;">⏱ 1 phút đọc</span>
+        </div>
+        <h2>1. Mở Sổ Quỹ & Xác thực bằng Số điện thoại</h2>
+        <p class="chapter-lead">Sổ Quỹ lớp 9B được bảo vệ riêng tư: chỉ thành viên có số điện thoại trong danh sách lớp mới mở được dữ liệu, không cần nhớ mật khẩu rườm rà.</p>
+
+        <ol class="steps">
+          <li><span class="step-no m">1</span><div>Bấm trực tiếp vào đường link Sổ Quỹ lớp: <strong>bienthuy2018.github.io/quangminh9b</strong> (nên mở bằng trình duyệt <strong>Chrome</strong> trên Android hoặc <strong>Safari</strong> trên iPhone để lưu phiên tốt nhất).</div></li>
+          <li><span class="step-no m">2</span><div>Tại màn hình cổng bảo vệ, nhập <strong>Số điện thoại</strong> của bạn (đúng số đã đăng ký trong danh bạ lớp) rồi bấm <strong>Xác nhận vào Sổ Quỹ</strong>.</div></li>
+          <li><span class="step-no m">3</span><div>Từ các lần mở sau trên cùng điện thoại đó, hệ thống sẽ <strong>tự nhận diện tên bạn</strong> và vào thẳng màn hình chính.</div></li>
+        </ol>
+
+        <div class="mockup-frame">
+          <div class="mockup-caption"><span>📱 Mô phỏng màn hình thực tế: Cổng xác thực Thành viên</span><span class="mock-pill pill-green">Bảo mật Lớp 1</span></div>
+          <div class="mock-card" style="max-width:420px;margin:0 auto;text-align:center;">
+            <div style="font-weight:800;font-size:15px;color:#0f172a;">Sổ Quỹ Lớp 9B (1999 - 2023)</div>
+            <div style="font-size:12px;color:#64748b;margin:4px 0 12px;">Nhập số điện thoại thành viên để mở sổ quỹ công khai</div>
+            <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:9px 12px;font-size:13px;color:#475569;text-align:left;margin-bottom:10px;">09xx xxx xxx</div>
+            <div style="background:#9a6714;color:#fff;border-radius:12px;padding:9px;font-size:13px;font-weight:800;">Mở Sổ Quỹ Lớp 9B →</div>
+          </div>
+        </div>
+
+        <div class="callout tip">
+          <strong>💡 Mẹo tiện lợi:</strong> Bạn nên ghim trang Sổ Quỹ ra màn hình chính điện thoại (xem mục <strong>FAQ</strong>) để mỗi lần mở giống hệt một ứng dụng thực thụ.
+        </div>
+      </article>
+
+      <!-- Chương 2 -->
+      <article id="ch-m2" class="chapter" data-role-block="member">
+        <div class="chapter-head">
+          <span class="chapter-tag tag-member">Thành viên • Chương 2</span>
+          <span style="font-size:12px;color:#64748b;font-weight:700;">Tab: Tổng quan & Họp lớp (RSVP)</span>
+        </div>
+        <h2>2. Xem Tổng quan Quỹ lớp & Đăng ký Họp lớp (RSVP) trong 2 chạm</h2>
+        <p class="chapter-lead">Màn hình <strong>Tổng quan</strong> hiển thị minh bạch số dư quỹ hiện tại, tổng thu – chi theo từng năm, thông báo ghim và khung đăng ký Họp lớp nổi bật ngay đầu trang.</p>
+
+        <div class="mockup-frame">
+          <div class="mockup-caption"><span>📊 Mô phỏng màn hình Tổng quan & Khối Họp lớp nổi bật (v9.4.1+)</span><span class="mock-pill pill-gold">Minh bạch 100%</span></div>
+          <div class="mock-grid-4" style="margin-bottom:10px;">
+            <div class="mock-kpi"><div class="mock-kpi-lbl">Tồn quỹ hiện tại</div><div class="mock-kpi-val" style="color:#059669;">4.135.000 đ</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-lbl">Tổng thu năm</div><div class="mock-kpi-val" style="color:#0284c7;">+9.800.000 đ</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-lbl">Tổng chi năm</div><div class="mock-kpi-val" style="color:#e11d48;">-5.710.000 đ</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-lbl">Tỷ lệ đóng quỹ</div><div class="mock-kpi-val" style="color:#9a6714;">86% hoàn thành</div></div>
+          </div>
+          <div class="mock-rsvp">
+            <div>
+              <span class="mock-pill pill-green">● ĐANG MỞ ĐĂNG KÝ</span>
+              <div style="font-weight:800;font-size:15px;color:#064e3b;margin-top:6px;">Họp lớp 9B — Kỷ niệm gặp mặt cuối năm</div>
+              <div style="font-size:12px;color:#047857;margin-top:2px;">📅 Chủ nhật • Đã có 28 bạn đăng ký tham gia</div>
+            </div>
+            <div style="background:#059669;color:#fff;padding:9px 14px;border-radius:12px;font-size:12px;font-weight:800;">✓ Đăng ký tham gia ngay</div>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li><span class="step-no m">1</span><div><strong>Đổi năm xem số liệu:</strong> Chọn bộ lọc năm ở góc trên màn hình <strong>Tổng quan</strong> (VD: 2023, 2024, 2025, 2026) để xem thu chi, tỷ lệ đóng quỹ và biểu đồ cơ cấu của đúng năm đó.</div></li>
+          <li><span class="step-no m">2</span><div><strong>Đăng ký Họp lớp (RSVP):</strong> Bấm nút xanh <strong>Đăng ký tham gia</strong> ngay dưới Thông báo ghim. Hệ thống tự điền sẵn tên bạn, bạn chỉ cần chọn <em>Tham gia / Xin vắng</em> và số người đi cùng rồi bấm Lưu.</div></li>
+          <li><span class="step-no m">3</span><div><strong>Chúc mừng sinh nhật bạn bè:</strong> Ngay bên dưới có danh sách sinh nhật sắp tới kèm nút <strong>Copy chúc</strong> để dán thẳng vào nhóm Zalo lớp.</div></li>
+        </ol>
+      </article>
+
+      <!-- Chương 3 -->
+      <article id="ch-m3" class="chapter" data-role-block="member">
+        <div class="chapter-head">
+          <span class="chapter-tag tag-member">Thành viên • Chương 3</span>
+          <span style="font-size:12px;color:#64748b;font-weight:700;">Tab: Thành viên & Quét QR</span>
+        </div>
+        <h2>3. Tra cứu lịch sử đóng quỹ & Đóng quỹ online bằng mã VietQR</h2>
+        <p class="chapter-lead">Bạn có thể tự kiểm tra mình đã đóng đủ quỹ năm nay hay còn thiếu bao nhiêu, và chuyển khoản nhanh bằng mã VietQR điền sẵn số tiền + nội dung.</p>
+
+        <ol class="steps">
+          <li><span class="step-no m">1</span><div>Vào mục <strong>Thành viên</strong> (hoặc gõ tên mình vào ô <strong>Tra cứu nhanh</strong> ở Tổng quan). Bạn sẽ thấy ngay trạng thái: <span class="mock-pill pill-green">Đã đóng đủ</span> hoặc <span class="mock-pill pill-amber">Còn thiếu</span>.</div></li>
+          <li><span class="step-no m">2</span><div>Bấm vào thẻ tên của bạn để mở <strong>Lịch sử đóng quỹ các năm</strong> (hiển thị cả tiền mặt, chuyển khoản lẫn tài trợ hiện vật nếu có).</div></li>
+          <li><span class="step-no m">3</span><div>Bấm nút <strong>Quét QR đóng quỹ</strong> (hoặc bấm vào thẻ ngân hàng Quỹ lớp): lưu ảnh mã QR rồi mở app ngân hàng quét. <strong>Giữ nguyên nội dung chuyển khoản gợi ý</strong> để hệ thống tự nhận diện tên bạn.</div></li>
+          <li><span class="step-no m">4</span><div>Nếu lớp dùng chế độ gửi ảnh xác nhận thủ công, bấm <strong>Báo đã chuyển khoản</strong> và tải ảnh biên lai lên để Thủ quỹ duyệt 1 chạm.</div></li>
+        </ol>
+
+        <div class="callout info">
+          <strong>🎁 Về Tài trợ hiện vật (0 đ):</strong> Khi thành viên ủng hộ hiện vật (VD: rượu, hoa quả, bánh kẹo...), sổ vẫn ghi nhận trang trọng tên người tặng với nhãn vàng <strong>🎁 Hiện vật (0 đ)</strong> và hiển thị riêng trong Báo cáo năm, <em>không cộng nhầm vào tiền mặt tồn quỹ</em>.
+        </div>
+      </article>
+
+      <!-- Chương 4 -->
+      <article id="ch-m4" class="chapter" data-role-block="member">
+        <div class="chapter-head">
+          <span class="chapter-tag tag-member">Thành viên • Chương 4</span>
+          <span style="font-size:12px;color:#64748b;font-weight:700;">Tab: Hiếu hỷ, Nội quy & Danh bạ</span>
+        </div>
+        <h2>4. Xem Danh bạ lớp, Sự kiện Hiếu hỷ & Nội quy</h2>
+        <p class="chapter-lead">Mọi hoạt động thăm hỏi, hiếu hỷ, quy chế thu chi và thông báo của Ban liên lạc đều được lưu trữ lâu dài để cả lớp dễ dàng theo dõi.</p>
+        <ol class="steps">
+          <li><span class="step-no m">1</span><div><strong>Mở khóa xem SĐT & Địa chỉ bạn bè:</strong> Để bảo vệ quyền riêng tư, SĐT và địa chỉ có thể được ẩn mặc định. Nếu cần xem, bấm <strong>Mở khóa danh bạ</strong> và nhập <em>Mã xem danh bạ</em> mà Ban liên lạc đã gửi trên nhóm Zalo lớp.</div></li>
+          <li><span class="step-no m">2</span><div><strong>Tab Hiếu hỷ & Thăm hỏi:</strong> Xem đầy đủ các dịp lớp đi thăm ốm đau, mừng cưới, mừng thọ, phúng viếng (gồm tiền phong bì, hoa quả, đại diện đi thăm). Có nút <strong>Báo Zalo</strong> để sao chép mẫu tin nhắn gọn đẹp.</div></li>
+          <li><span class="step-no m">3</span><div><strong>Tab Báo cáo tổng kết:</strong> Xem bảng cơ cấu Thu – Chi từng năm, bảng chi tiết phát sinh lũy kế và xuất file/ảnh báo cáo (nếu Thủ quỹ bật quyền xuất).</div></li>
+        </ol>
+      </article>
+
+      <!-- ================= PHẦN II: THỦ QUỸ ================= -->
+      <div class="part-divider treasurer" data-role-block="treasurer">
+        🔑 PHẦN II — HƯỚNG DẪN DÀNH CHO THỦ QUỸ & BAN LIÊN LẠC (QUẢN TRỊ TOÀN QUYỀN)
+      </div>
+
+      <!-- Chương 5 -->
+      <article id="ch-t1" class="chapter" data-role-block="treasurer">
+        <div class="chapter-head">
+          <span class="chapter-tag tag-treasurer">Thủ quỹ • Chương 5</span>
+          <span style="font-size:12px;color:#64748b;font-weight:700;">Tab: Cài đặt & Phân quyền</span>
+        </div>
+        <h2>5. Mở khóa quyền Thủ quỹ & Thiết lập Ban đầu</h2>
+        <p class="chapter-lead">Chỉ khi mở khóa quyền Thủ quỹ, các nút <strong>Thêm / Sửa / Xóa / Duyệt / Cài đặt</strong> mới hiện ra — đảm bảo thành viên khác không bấm nhầm làm sai số liệu.</p>
+
+        <ol class="steps">
+          <li><span class="step-no t">1</span><div><strong>Mở khóa Thủ quỹ:</strong> Bấm nút <strong>TV / Thủ quỹ</strong> trên thanh công cụ (hoặc vào tab <strong>Cài đặt</strong>) → nhập <strong>Mã PIN Thủ quỹ</strong>. Nếu SĐT của bạn đã được khai báo vai trò Thủ quỹ, hệ thống sẽ gợi ý mở khóa nhanh.</div></li>
+          <li><span class="step-no t">2</span><div><strong>Cấu hình Tài khoản Quỹ lớp:</strong> Vào <strong>Cài đặt → Tài khoản ngân hàng & VietQR</strong>, điền Ngân hàng, Số tài khoản, Chủ tài khoản và Nội dung mẫu (VD: <code>NOP QUY LOP 9B</code>) rồi bấm <strong>Lưu cấu hình</strong>.</div></li>
+          <li><span class="step-no t">3</span><div><strong>Phân quyền xem cho Thành viên:</strong> Bật/tắt các công tắc cho phép thành viên xem chi tiết Thu–Chi, dùng công cụ Chia tiền (Bill), hoặc xuất báo cáo Excel/PNG/PDF.</div></li>
+        </ol>
+
+        <div class="callout warn">
+          <strong>🔒 An toàn dữ liệu:</strong> Sau khi thao tác xong trên máy lạ, nhớ bấm <strong>Khóa quyền Thủ quỹ</strong>. Mọi thao tác Thêm / Sửa / Xóa / Đăng nhập đều được ghi vết vào <strong>Nhật ký kiểm toán (AuditLog)</strong> trên Google Sheets.
+        </div>
+      </article>
+
+      <!-- Chương 6 -->
+      <article id="ch-t2" class="chapter" data-role-block="treasurer">
+        <div class="chapter-head">
+          <span class="chapter-tag tag-treasurer">Thủ quỹ • Chương 6</span>
+          <span style="font-size:12px;color:#64748b;font-weight:700;">Tab: Ghi nộp quỹ & Thu chi</span>
+        </div>
+        <h2>6. Ghi nhận Thu – Chi, Thu theo nhóm & Tài trợ hiện vật (0 đ)</h2>
+        <p class="chapter-lead">Mọi khoản tiền ra vào quỹ đều được ghi tại tab <strong>Ghi nộp quỹ & Thu chi</strong>, tự động cập nhật ngay số dư quỹ và báo cáo năm.</p>
+
+        <ol class="steps">
+          <li><span class="step-no t">1</span><div><strong>Ghi thu / chi đơn lẻ:</strong> Bấm <strong>+ Ghi giao dịch</strong> → chọn <strong>Thu</strong> hoặc <strong>Chi</strong>, chọn Hạng mục, Ngày, Năm quỹ, Thành viên và Số tiền. Khi ghi khoản <strong>Chi</strong> lớn hơn số dư hiện tại, hệ thống sẽ hiện cảnh báo xác nhận để tránh âm quỹ ngoài ý muốn.</div></li>
+          <li><span class="step-no t">2</span><div><strong>Thu quỹ nhanh cho nhiều bạn cùng lúc:</strong> Trong modal thêm giao dịch, bấm nút <strong>Chọn nhiều TV</strong> để tích chọn nhiều bạn đóng cùng 1 đợt — hệ thống tự tách thành từng phiếu Thu riêng cho từng người.</div></li>
+          <li><span class="step-no t">3</span><div><strong>Ghi nhận Tài trợ hiện vật (không tính vào tiền mặt):</strong> Chọn loại <strong>Thu</strong> → Hạng mục <strong>Tài trợ / Ủng hộ</strong> → chọn nút <strong>🎁 Tài trợ hiện vật • Trao tay</strong>. Số tiền tự đặt về <strong>0 đ</strong> và hiển thị trong khung riêng màu vàng rất trang trọng.</div></li>
+        </ol>
+
+        <div class="mockup-frame">
+          <div class="mockup-caption"><span>📄 Mô phỏng Báo cáo năm 2023 thực tế (Tách riêng Tài trợ hiện vật 0 đ)</span><span class="mock-pill pill-amber">🎁 Chuẩn v9.4.2+</span></div>
+          <div class="mock-card">
+            <div class="mock-grid-2">
+              <div style="background:#f8fafc;border-radius:12px;padding:10px 12px;">
+                <div style="font-size:11px;font-weight:800;color:#0f172a;margin-bottom:6px;">Nguồn thu</div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;"><span>Thu gộp sự kiện (1)</span><strong style="color:#059669;">7.800.000 đ</strong></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:4px;"><span>Tài trợ / Ủng hộ (2)</span><strong style="color:#059669;">1.700.000 đ</strong></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:4px;"><span>Quỹ định kỳ (3)</span><strong style="color:#059669;">300.000 đ</strong></div>
+              </div>
+              <div style="background:#f8fafc;border-radius:12px;padding:10px 12px;">
+                <div style="font-size:11px;font-weight:800;color:#0f172a;margin-bottom:6px;">Khoản chi</div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;"><span>Liên hoan / Tiệc (1)</span><strong style="color:#e11d48;">3.900.000 đ</strong></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:4px;"><span>Chi khác (1)</span><strong style="color:#e11d48;">1.810.000 đ</strong></div>
+              </div>
+            </div>
+            <div class="mock-inkind">
+              <div style="font-size:12px;font-weight:800;color:#92400e;">🎁 Ghi nhận Tài trợ hiện vật (không cộng vào tồn quỹ tiền)</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-top:6px;gap:8px;flex-wrap:wrap;">
+                <span><strong>Trần Thị Hồng</strong> — Bạn Hồng ủng hộ lớp 8 Lít Rượu</span>
+                <span class="mock-pill pill-amber">Hiện vật (0 đ)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Chương 7 -->
+      <article id="ch-t3" class="chapter" data-role-block="treasurer">
+        <div class="chapter-head">
+          <span class="chapter-tag tag-treasurer">Thủ quỹ • Chương 7</span>
+          <span style="font-size:12px;color:#64748b;font-weight:700;">Tab: Hiếu hỷ & Thăm hỏi (Nâng cấp v9.4.4)</span>
+        </div>
+        <h2>7. Quản lý Hiếu hỷ, Thăm hỏi & Đồng bộ trừ Sổ Quỹ</h2>
+        <p class="chapter-lead">Tab <strong>Hiếu hỷ & Thăm hỏi</strong> tự gợi ý định mức phong bì theo quy chế, tính riêng hoa quả/lễ, tạo tin nhắn Zalo và tự động ghi phiếu Chi vào Sổ Thu Chi.</p>
+
+        <div class="mockup-frame">
+          <div class="mockup-caption"><span>💐 Mô phỏng thẻ Sự kiện thực tế (Đối chiếu Sổ Quỹ tự động v9.4.4)</span><span class="mock-pill pill-green">✓ Đã trừ Sổ Quỹ</span></div>
+          <div class="mock-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+              <div>
+                <span class="mock-pill pill-amber">Thăm ốm đau</span>
+                <div style="font-weight:800;font-size:15px;color:#0f172a;margin-top:6px;">Bạn Trần Văn Quang</div>
+                <div style="font-size:12px;color:#64748b;">10/11/2023</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                <span class="mock-pill pill-green">✓ Đã giải ngân</span>
+                <span class="mock-pill pill-green" style="font-size:10px;">🔗 Đã trừ Sổ Quỹ</span>
+              </div>
+            </div>
+            <div class="mock-grid-3" style="background:#f8fafc;border-radius:14px;padding:10px;margin:10px 0;text-align:center;">
+              <div><div style="font-size:10px;font-weight:700;color:#64748b;">PHONG BÌ</div><div style="font-size:13px;font-weight:800;">1.000.000 đ</div></div>
+              <div><div style="font-size:10px;font-weight:700;color:#64748b;">HOA QUẢ / QUÀ</div><div style="font-size:13px;font-weight:800;">200.000 đ</div></div>
+              <div><div style="font-size:10px;font-weight:700;color:#e11d48;">TỔNG TRỪ QUỸ</div><div style="font-size:13px;font-weight:800;color:#e11d48;">1.200.000 đ</div></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid #f1f5f9;">
+              <span class="mock-pill" style="background:#e0f2fe;color:#0369a1;">💬 Báo Zalo</span>
+              <div style="display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;">
+                <span class="mock-pill pill-orange">🔄 Đồng bộ trừ quỹ ngay (nếu sót)</span>
+                <span style="color:#9a6714;">Chỉnh sửa</span>
+                <span style="color:#e11d48;">Xóa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li><span class="step-no t">1</span><div>Bấm <strong>+ Tạo sự kiện thăm hỏi</strong> → chọn Loại sự kiện, Đối tượng/Người thân (<em>Bản thân, Bố, Mẹ...</em>), Thành viên liên quan và nhập tiền Phong bì + Hoa quả.</div></li>
+          <li><span class="step-no t">2</span><div><strong>Quan trọng để trừ quỹ:</strong> Khi đã chi tiền thực tế, chọn Trạng thái <strong>Đã giải ngân</strong> VÀ giữ dấu tích <strong>[✓] Tự động tạo phiếu Chi trong Sổ Thu Chi</strong> trước khi bấm <strong>Lưu sự kiện</strong>.</div></li>
+          <li><span class="step-no t">3</span><div><strong>Kiểm soát chống sót (v9.4.4):</strong> Nếu sự kiện nào ghi <em>Đã giải ngân</em> nhưng chưa có phiếu Chi trong Sổ Thu Chi, thẻ sẽ hiện cảnh báo cam <strong>⚠️ Chưa trừ Sổ Quỹ</strong> kèm nút <strong>Đồng bộ trừ quỹ ngay</strong> — chỉ cần bấm 1 chạm là trừ quỹ chuẩn xác.</div></li>
+        </ol>
+
+        <div class="callout info">
+          <strong>🕯️ Chế độ Tưởng nhớ tự động:</strong> Khi tạo sự kiện <em>Phúng viếng (Hiếu)</em> cho <em>Bản thân</em> thành viên, hệ thống tự chuyển trạng thái bạn đó sang <strong>Đã mất</strong>, hiển thị thẻ tông đen trang trọng và tự động miễn tính thiếu quỹ các năm sau.
+        </div>
+      </article>
+
+      <!-- Chương 8 -->
+      <article id="ch-t4" class="chapter" data-role-block="treasurer">
+        <div class="chapter-head">
+          <span class="chapter-tag tag-treasurer">Thủ quỹ • Chương 8</span>
+          <span style="font-size:12px;color:#64748b;font-weight:700;">Tab: Thành viên & Nhập liệu Data</span>
+        </div>
+        <h2>8. Ma trận đóng quỹ nhiều năm & Xuất PDF Danh sách Thành viên</h2>
+        <p class="chapter-lead">Tiết kiệm 90% thời gian nhập liệu nhờ bảng Ma trận nhiều năm và tính năng xuất bảng danh sách Thành viên chuẩn khổ A4 ngang (v9.4.3).</p>
+
+        <ol class="steps">
+          <li><span class="step-no t">1</span><div><strong>Ma trận nhiều năm (Tab Nhập liệu Data):</strong> Xem toàn bộ thành viên theo từng cột năm (2018 → 2026). Có thể đặt <strong>Định mức riêng cho từng năm</strong> (hoặc chuyển năm không thu về <strong>0 đ</strong>), tích chọn hàng loạt ô đã đóng rồi bấm lưu 1 lần.</div></li>
+          <li><span class="step-no t">2</span><div><strong>Đổi trạng thái thành viên:</strong> Với các bạn <em>Miễn thu</em>, <em>Tạm nghỉ</em> hoặc <em>Đã mất</em>, chỉnh trạng thái trong tab <strong>Thành viên</strong> (không xóa thành viên đã có lịch sử giao dịch để giữ chính xác báo cáo các năm cũ).</div></li>
+          <li><span class="step-no t">3</span><div><strong>Xuất PDF Danh sách Thành viên (v9.4.3):</strong> Tại tab <strong>Thành viên</strong>, lọc theo năm/trạng thái/khu vực mong muốn rồi bấm nút <strong>In / PDF</strong>. Màn hình xem trước khổ A4 ngang cho phép Thủ quỹ tích chọn ẩn/hiện cột <strong>SĐT</strong> và <strong>Địa chỉ</strong> ngay trước khi in hoặc lưu PDF gửi nhóm Zalo.</div></li>
+        </ol>
+      </article>
+
+      <!-- Chương 9 -->
+      <article id="ch-t5" class="chapter" data-role-block="treasurer">
+        <div class="chapter-head">
+          <span class="chapter-tag tag-treasurer">Thủ quỹ • Chương 9</span>
+          <span style="font-size:12px;color:#64748b;font-weight:700;">Tab: Chia tiền (Bill) & Cài đặt</span>
+        </div>
+        <h2>9. Chia Bill Họp lớp, Tự động gạch nợ SePay & Khóa sổ theo năm</h2>
+        <p class="chapter-lead">Bộ 3 công cụ tự động hóa giúp Thủ quỹ nhàn tênh sau mỗi buổi họp lớp và chốt sổ cuối năm an toàn tuyệt đối.</p>
+
+        <ol class="steps">
+          <li><span class="step-no t">1</span><div><strong>Chia tiền (Bill Splitter):</strong> Nhập tổng hóa đơn buổi tiệc, danh sách thành viên tham gia (có thể đẩy thẳng từ danh sách <em>Họp lớp RSVP</em>), khoản tài trợ và mức làm tròn. Hệ thống tự tính tiền mỗi người và <strong>tự động tạo phiếu Thu gộp + phiếu Chi tiệc</strong> (phần dư tự sung quỹ lớp).</div></li>
+          <li><span class="step-no t">2</span><div><strong>Tự động gạch nợ chuyển khoản qua SePay (v9.4.2):</strong> Trong <strong>Cài đặt → Tích hợp SePay</strong>, bấm nút <strong>Copy URL Webhook</strong> (đã gắn sẵn khóa bảo mật) dán vào trang quản trị SePay. Khi bạn nào chuyển khoản vào tài khoản quỹ, hệ thống tự khớp tên, tự ghi phiếu Thu (hoặc đưa vào hàng chờ duyệt) và báo trạng thái đồng bộ gần nhất.</div></li>
+          <li><span class="step-no t">3</span><div><strong>Khóa sổ / Chốt sổ theo năm:</strong> Sau khi đã đối chiếu xong báo cáo năm cũ, vào <strong>Cài đặt → Khóa sổ theo năm</strong> và bấm vào năm cần chốt (chuyển sang ổ khóa đỏ) để chặn sửa/xóa nhầm làm lệch tồn đầu kỳ. Thủ quỹ có thể mở khóa lại bất cứ lúc nào.</div></li>
+        </ol>
+
+        <div class="mockup-frame">
+          <div class="mockup-caption"><span>🔒 Mô phỏng mục Khóa sổ theo năm trong Cài đặt</span><span class="mock-pill pill-slate">Chống sửa nhầm sổ cũ</span></div>
+          <div class="mock-card">
+            <div style="font-size:12px;font-weight:800;color:#9a3412;">🔒 KHÓA SỔ / CHỐT SỔ THEO NĂM</div>
+            <div style="font-size:11px;color:#64748b;margin-top:2px;">Năm đã khóa sẽ chặn sửa/xóa Thu–Chi & Ma trận để giữ chuẩn số tồn đầu kỳ.</div>
+            <div class="mock-years">
+              <span class="mock-year-pill locked">🔒 2021</span>
+              <span class="mock-year-pill locked">🔒 2022</span>
+              <span class="mock-year-pill locked">🔒 2023</span>
+              <span class="mock-year-pill">🔓 2024</span>
+              <span class="mock-year-pill">🔓 2025</span>
+              <span class="mock-year-pill">🔓 2026</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================= PHẦN III: FAQ ================= -->
+      <div class="part-divider faq" data-role-block="faq">
+        ❓ PHẦN III — HỎI ĐÁP NHANH (10 TÌNH HUỐNG THƯỜNG GẶP)
+      </div>
+
+      <article id="ch-faq" class="chapter" data-role-block="faq">
+        <div class="chapter-head">
+          <span class="chapter-tag tag-faq">Hỏi đáp • FAQ</span>
+          <span style="font-size:12px;color:#64748b;font-weight:700;">Bấm vào câu hỏi để xem đáp án</span>
+        </div>
+        <h2>Các câu hỏi thường gặp khi sử dụng Sổ Quỹ 9B</h2>
+
+        <div class="faq-item open">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>1. Làm sao ghim Sổ Quỹ 9B ra màn hình chính điện thoại như một App?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-a">
+            <strong>Trên iPhone (Safari):</strong> Mở link Sổ Quỹ → bấm biểu tượng <strong>Chia sẻ (ô vuông có mũi tên lên)</strong> ở giữa dưới màn hình → chọn <strong>Thêm vào MH chính (Add to Home Screen)</strong> → bấm Thêm.<br/>
+            <strong>Trên Android (Chrome):</strong> Mở link Sổ Quỹ → bấm dấu <strong>3 chấm dọc (⋮)</strong> ở góc trên phải → chọn <strong>Thêm vào màn hình chính</strong>.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>2. Tôi nhập SĐT nhưng báo "Không tìm thấy trong danh sách lớp"?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-a">
+            Kiểm tra lại xem bạn có gõ thừa dấu cách hoặc sai số không. Nếu bạn mới đổi SĐT, hãy nhắn Ban liên lạc / Thủ quỹ cập nhật SĐT mới vào mục <strong>Thành viên</strong> là vào được ngay.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>3. Tại sao tôi đã tạo sự kiện Thăm hỏi "Đã giải ngân" nhưng không thấy trừ tiền Quỹ lớp?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-a">
+            Do lúc tạo/sửa sự kiện chưa tích vào ô <strong>"Tự động tạo phiếu Chi trong Sổ Thu Chi khi chọn Đã giải ngân"</strong>. Từ bản <strong>v9.4.4</strong>, những sự kiện này sẽ hiện cảnh báo cam <strong>⚠️ Chưa trừ Sổ Quỹ</strong> — Thủ quỹ chỉ cần bấm nút <strong>Đồng bộ trừ quỹ ngay</strong> trên thẻ (hoặc mở Chỉnh sửa, tích ô đó rồi bấm Lưu) là trừ quỹ lập tức.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>4. Thành viên đã mất (trạng thái "Đã mất") có bị chặn khi ghi sự kiện thăm hỏi / phúng viếng không?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-a">
+            <strong>Không hề bị chặn.</strong> Trạng thái <em>Đã mất</em> chỉ giúp hệ thống không tính thiếu quỹ các năm sau và hiển thị trang trọng, còn việc ghi sự kiện thăm hỏi/phúng viếng và trừ quỹ lớp vẫn hoạt động bình thường.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>5. Tôi chuyển khoản đóng quỹ hộ bạn khác thì ghi nội dung thế nào?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-a">
+            Ghi rõ tên các bạn được đóng hộ trong nội dung chuyển khoản (VD: <code>NGUYEN VAN A DONG HO TRAN VAN B 2026</code>) và nhắn nhẹ vào nhóm Zalo hoặc gửi ảnh minh chứng để Thủ quỹ tách đúng phiếu Thu cho từng bạn.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>6. Năm cũ đã "Khóa sổ" nhưng cần sửa lại 1 khoản nhầm thì làm sao?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-a">
+            Thủ quỹ vào tab <strong>Cài đặt → Khóa sổ / Chốt sổ theo năm</strong> → bấm vào năm có biểu tượng ổ khóa đỏ để mở khóa tạm thời → sửa lại giao dịch → quay lại bấm khóa năm đó lại để bảo toàn số tồn đầu kỳ.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>7. Có nên xóa thành viên cũ khỏi danh sách khi bạn đó không tham gia nữa?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-a">
+            <strong>Không nên xóa</strong> nếu bạn đó đã có lịch sử đóng quỹ hoặc sự kiện (hệ thống cũng tự chặn xóa để bảo vệ báo cáo các năm trước). Hãy đổi trạng thái bạn đó sang <strong>Tạm nghỉ</strong> hoặc <strong>Miễn thu</strong>.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>8. Nút "In / Lưu PDF" ở Ebook này và ở Danh sách Thành viên dùng thế nào?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-a">
+            Bấm nút <strong>In / Lưu PDF</strong> → trong hộp thoại in của trình duyệt, chọn máy in đích là <strong>Lưu dưới dạng PDF (Save as PDF)</strong> là tải ngay file PDF sắc nét để lưu trữ hoặc gửi lên nhóm Zalo lớp.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>9. Mở Sổ Quỹ ngay trong trình duyệt tích hợp của Zalo đôi khi bị lỗi tải hoặc không tải được PDF?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-a">
+            Khi mở từ Zalo, bạn bấm dấu <strong>3 chấm (⋯)</strong> ở góc trên phải rồi chọn <strong>Mở bằng trình duyệt mặc định (Chrome / Safari)</strong>. Toàn bộ tính năng lưu phiên đăng nhập, tải ảnh PNG và xuất PDF sẽ chạy mượt 100%.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>10. Dữ liệu Sổ Quỹ được lưu ở đâu? Có sợ mất không?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-a">
+            Toàn bộ dữ liệu được lưu trực tiếp trên <strong>Google Sheets</strong> thuộc tài khoản Google của Ban liên lạc lớp, có lịch sử phiên bản tự động của Google và bảng <strong>AuditLog</strong> ghi lại mọi thay đổi — cực kỳ an toàn và minh bạch.
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <footer>
+    Ebook Hướng Dẫn Sử Dụng • Sổ Quản Lý Quỹ Lớp 9B (1999 – 2023) • Trường Quảng Minh II • Phiên bản tài liệu đồng bộ v9.4.4
+  </footer>
+
+  <div id="toast">Đã sao chép!</div>
+
+  <script>
+    var currentRole = 'all';
+    var fontScale = 1;
+
+    function normalizeVN(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd');
+    }
+
+    function showToast(msg) {
+      var el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function () {
+        el.classList.remove('show');
+      }, 2400);
+    }
+
+    function adjustFont(delta) {
+      fontScale = Math.min(1.32, Math.max(0.84, Number((fontScale + delta).toFixed(2))));
+      document.documentElement.style.setProperty('--font-scale', fontScale);
+      showToast('Cỡ chữ: ' + Math.round(fontScale * 100) + '%');
+    }
+
+    function resetFont() {
+      fontScale = 1;
+      document.documentElement.style.setProperty('--font-scale', 1);
+      showToast('Đã đặt lại cỡ chữ mặc định (100%)');
+    }
+
+    function toggleMobileToc(open) {
+      var sb = document.getElementById('sidebarToc');
+      var bd = document.getElementById('tocBackdrop');
+      if (sb) sb.classList.toggle('open', open);
+      if (bd) bd.classList.toggle('show', open);
+    }
+
+    function toggleFaq(btn) {
+      var item = btn.closest('.faq-item');
+      if (item) item.classList.toggle('open');
+    }
+
+    function switchRole(role) {
+      currentRole = role || 'all';
+      document.querySelectorAll('.role-tab').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-role') === currentRole);
+      });
+      document.querySelectorAll('[data-toc-role]').forEach(function (a) {
+        var r = a.getAttribute('data-toc-role');
+        a.classList.toggle('hidden-block', currentRole !== 'all' && r !== currentRole);
+      });
+      document.querySelectorAll('[data-toc-group]').forEach(function (g) {
+        var r = g.getAttribute('data-toc-group');
+        g.classList.toggle('hidden-block', currentRole !== 'all' && r !== currentRole);
+      });
+      applySearch();
+      var controls = document.querySelector('.controls-bar');
+      if (controls && window.scrollY > 280) {
+        controls.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function applySearch() {
+      var inp = document.getElementById('ebookSearch');
+      var clr = document.getElementById('clearSearchBtn');
+      var rawQ = inp ? inp.value.trim() : '';
+      if (clr) clr.style.display = rawQ ? 'block' : 'none';
+      var q = normalizeVN(rawQ);
+
+      var visibleChapters = 0;
+      document.querySelectorAll('[data-role-block]').forEach(function (el) {
+        var role = el.getAttribute('data-role-block');
+        var roleMatch = (currentRole === 'all' || role === currentRole);
+        if (!roleMatch) {
+          el.classList.add('hidden-block');
+          return;
+        }
+        if (!q) {
+          el.classList.remove('hidden-block');
+          if (el.tagName === 'ARTICLE') visibleChapters++;
+          return;
+        }
+        if (el.classList.contains('part-divider')) {
+          el.classList.remove('hidden-block');
+          return;
+        }
+        var hay = normalizeVN(el.textContent || '');
+        var matched = hay.indexOf(q) !== -1;
+        el.classList.toggle('hidden-block', !matched);
+        if (matched) visibleChapters++;
+      });
+
+      // Hide part dividers if no article in that role is visible during search
+      if (q) {
+        ['member', 'treasurer', 'faq'].forEach(function (r) {
+          var div = document.querySelector('.part-divider[data-role-block="' + r + '"]');
+          if (!div) return;
+          var anyVis = Array.prototype.some.call(
+            document.querySelectorAll('article[data-role-block="' + r + '"]'),
+            function (a) { return !a.classList.contains('hidden-block'); }
+          );
+          div.classList.toggle('hidden-block', !anyVis);
+        });
+      }
+
+      var emptyBox = document.getElementById('emptySearchBox');
+      if (emptyBox) emptyBox.style.display = visibleChapters === 0 ? 'block' : 'none';
+    }
+
+    function clearSearch() {
+      var inp = document.getElementById('ebookSearch');
+      if (inp) {
+        inp.value = '';
+        inp.focus();
+      }
+      applySearch();
+    }
+
+    function shareEbookLink() {
+      var url = window.location.href.split('#')[0];
+      if (!url || url.indexOf('http') !== 0) {
+        url = 'https://bienthuy2018.github.io/quangminh9b/huong-dan.html';
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          showToast('Đã copy link Ebook! Dán gửi nhóm Zalo lớp nhé.');
+        }).catch(function () {
+          showToast('Link Ebook: ' + url);
+        });
+      } else {
+        showToast('Link Ebook: ' + url);
+      }
+    }
+
+    // Close mobile TOC when clicking a link
+    document.querySelectorAll('.toc-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        toggleMobileToc(false);
+      });
+    });
+
+    // Reading progress + active TOC scroll-spy
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement;
+      var maxScroll = h.scrollHeight - h.clientHeight;
+      var pct = maxScroll > 0 ? Math.min(100, Math.round((window.scrollY / maxScroll) * 100)) : 0;
+      var bar = document.getElementById('readProgress');
+      if (bar) bar.style.width = pct + '%';
+
+      var activeId = '';
+      document.querySelectorAll('article.chapter:not(.hidden-block)').forEach(function (sec) {
+        var rect = sec.getBoundingClientRect();
+        if (rect.top <= 140) activeId = sec.id;
+      });
+      if (activeId) {
+        document.querySelectorAll('.toc-link').forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + activeId);
+        });
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
