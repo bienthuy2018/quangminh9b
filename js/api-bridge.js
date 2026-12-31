@@ -1,5 +1,5 @@
 /**
- * Sổ Quản Lý Quỹ Lớp 9B — Cầu nối REST API (v10.0)
+ * Sổ Quản Lý Quỹ Lớp 9B — Cầu nối REST API (v10.5) // [UPDATED]
  * Tự động giả lập google.script.run khi chạy trên GitHub Pages,
  * và giữ nguyên google.script.run gốc nếu mở trực tiếp trong Apps Script.
  */
@@ -8,7 +8,10 @@
     return; // Đang chạy bên trong Google Apps Script iframe -> dùng native
   }
 
-  function invokeGasApi(fnName, args, onSuccess, onFailure) {
+  // [UPDATED] Danh sách hàm CHỈ ĐỌC được phép tự thử lại 1 lần nếu mạng chập chờn
+  var READ_ONLY_RETRY_FNS = { getInitialData: 1, getLatestFundVersion: 1, getLazyModuleData: 1 };
+  function invokeGasApi(fnName, args, onSuccess, onFailure, attempt) {
+    var curAttempt = attempt || 0; // [UPDATED]
     var cfg = window.QUY9B_CONFIG || {};
     var url = String(cfg.GAS_API_URL || '').trim();
     if (!url || url.indexOf('YOUR_DEPLOYMENT_ID') !== -1) {
@@ -48,6 +51,12 @@
         if (typeof onSuccess === 'function') onSuccess(result);
       })
       .catch(function (err) {
+        // [UPDATED] Tự thử lại 1 lần sau 700ms cho các hàm chỉ đọc khi mạng chập chờn/cold-start
+        var isNetErr = err && (err.name === 'TypeError' || /Failed to fetch|NetworkError|Load failed/i.test(String(err.message || '')));
+        if (curAttempt === 0 && isNetErr && READ_ONLY_RETRY_FNS[fnName]) {
+          setTimeout(function () { invokeGasApi(fnName, args, onSuccess, onFailure, 1); }, 700);
+          return;
+        }
         var eObj = (err && err.name === 'AbortError')
           ? new Error('Máy chủ phản hồi quá lâu (' + Math.round(timeoutMs / 1000) + 's). Vui lòng thử lại.')
           : (err instanceof Error ? err : new Error(String(err)));

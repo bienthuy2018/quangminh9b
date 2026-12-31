@@ -106,9 +106,18 @@ try {
 } catch (e) {}
 function applyLoadedData(res, showToastMsg, opts) {
   if (!res || !res.success) {
-    showSyncError(res && res.error ? res.error : 'Server không trả về dữ liệu từ Google Sheets.');
+    // [UPDATED] Nếu lần tải đầu (cache) trả về rỗng/thiếu success, tự động thử lại 1 lần bỏ qua cache
+    var _isSilentErr = Boolean(opts && opts.silentPoll);
+    if (!_isSilentErr && !state._autoRetryForceDone && !(opts && opts.forceRefresh)) {
+      state._autoRetryForceDone = true;
+      loadData(false, true);
+      return;
+    }
+    var _fallbackMsg = 'Server không trả về dữ liệu từ Google Sheets.';
+    showSyncError(res && res.error ? res.error : _fallbackMsg);
     return;
   }
+  state._autoRetryForceDone = false; // [UPDATED] Reset cờ tự thử lại khi đã đồng bộ thành công
   hideSyncError();
   if (res.data && res.data.access) {
     if (res.data.access.requireMember2FA !== undefined) state.requireMember2FA = Boolean(res.data.access.requireMember2FA);
@@ -153,8 +162,8 @@ function applyLoadedData(res, showToastMsg, opts) {
   const pill = document.getElementById('connStatusPill');
   const mPill = document.getElementById('mobileConnStatusPill');
   const memCount = res.data.members ? res.data.members.length : 0;
-  const okTxt = 'v10.4 • Đã đồng bộ (' + memCount + ' TV)';
-  const mOkTxt = 'v10.4 • ' + memCount + ' TV';
+  const okTxt = 'v10.5 • Đã đồng bộ (' + memCount + ' TV)';
+  const mOkTxt = 'v10.5 • ' + memCount + ' TV';
   if (pill) {
     pill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700';
     pill.textContent = okTxt;
@@ -263,11 +272,11 @@ function showSyncError(msg) {
   const mPill = document.getElementById('mobileConnStatusPill');
   if (pill) {
     pill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700';
-    pill.textContent = 'v10.4 • Lỗi kết nối';
+    pill.textContent = 'v10.5 • Lỗi kết nối';
   }
   if (mPill) {
     mPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 shrink-0 mt-0.5';
-    mPill.textContent = 'v10.4 • Lỗi';
+    mPill.textContent = 'v10.5 • Lỗi';
   }
   toast(msg, 'error');
 }
@@ -275,11 +284,29 @@ function hideSyncError() {
   const b = document.getElementById('syncErrorBanner');
   if (b) b.classList.add('hidden');
 }
+// [UPDATED] Khóa/mở các nút Làm mới & Thử kết nối lại để tránh lỗi ấn nhiều lần liên tiếp
+function setSyncButtonsBusy_(busy) {
+  ['btnRetrySync', 'btnRefreshDesktop', 'btnRefreshMobile'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.disabled = Boolean(busy);
+  });
+}
 function loadData(showToastMsg = false, forceRefresh = false) {
   if (typeof google === 'undefined' || !google.script || !google.script.run) {
     showSyncError('Ứng dụng chưa chạy trong môi trường Google Apps Script Web App.');
     return;
   }
+  // [UPDATED] Chống bấm liên tục gây gửi chồng chéo nhiều request getInitialData
+  var _wantForce = Boolean(showToastMsg || forceRefresh);
+  if (state._loadInFlight) {
+    if (!_wantForce || state._loadInFlightForce) return;
+  }
+  state._loadInFlight = true;
+  state._loadInFlightForce = _wantForce;
+  var _reqSeq = (state._loadReqSeq || 0) + 1;
+  state._loadReqSeq = _reqSeq;
+  if (_wantForce) state._autoRetryForceDone = false;
+  setSyncButtonsBusy_(true);
   hideSyncError();
   if (showToastMsg || !state.data.members || state.data.members.length === 0) {
     showLoading('Đang đồng bộ dữ liệu...');
@@ -288,12 +315,20 @@ function loadData(showToastMsg = false, forceRefresh = false) {
   const sentPin = state.treasurerPin || '';
   const reqStartMs = Date.now();
   google.script.run.withSuccessHandler(res => {
+    if (_reqSeq !== state._loadReqSeq) return; // [UPDATED] Bỏ qua phản hồi cũ nếu đã có request mới hơn
+    state._loadInFlight = false;
+    state._loadInFlightForce = false;
+    setSyncButtonsBusy_(false);
     hideLoading();
-    applyLoadedData(res, showToastMsg, { authEpoch: reqEpoch, pinSent: sentPin, reqStartMs: reqStartMs });
+    applyLoadedData(res, showToastMsg, { authEpoch: reqEpoch, pinSent: sentPin, reqStartMs: reqStartMs, forceRefresh: _wantForce });
   }).withFailureHandler(err => {
+    if (_reqSeq !== state._loadReqSeq) return; // [UPDATED]
+    state._loadInFlight = false;
+    state._loadInFlightForce = false;
+    setSyncButtonsBusy_(false);
     hideLoading();
     showSyncError('Lỗi kết nối Google Sheets: ' + (err && err.message ? err.message : String(err)));
-  }).getInitialData(Boolean(showToastMsg || forceRefresh), sentPin, state.memberAccessCode || '', state.gatePhone || '', state.gate2FA || '');
+  }).getInitialData(_wantForce, sentPin, state.memberAccessCode || '', state.gatePhone || '', state.gate2FA || '');
 }
 
 // ========================================================================
@@ -351,6 +386,7 @@ function hidePhoneGateOverlay_() {
 
 function submitPhoneGateLogin(ev) {
   if (ev && ev.preventDefault) ev.preventDefault();
+  if (state._gateSubmitting) return; // [UPDATED] Chống bấm đúp / nhấn Enter liên tục khi đang xác thực
   var inp = document.getElementById('gatePhoneInput');
   var secInp = document.getElementById('gate2FAInput');
   var errBox = document.getElementById('gateErrorBox');
@@ -364,12 +400,14 @@ function submitPhoneGateLogin(ev) {
     return;
   }
   if (errBox) errBox.classList.add('hidden');
+  state._gateSubmitting = true; // [UPDATED]
   if (btn) {
     btn.disabled = true;
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Đang kiểm tra danh sách lớp...</span>';
   }
   var devId = (typeof getOrCreateDeviceMeta === 'function') ? getOrCreateDeviceMeta().id : (safeGetStorage('9b_device_id') || 'WEB');
   google.script.run.withSuccessHandler(function (res) {
+    state._gateSubmitting = false; // [UPDATED]
     if (btn) {
       btn.disabled = false;
       btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i><span>Xác thực &amp; Vào Sổ Quỹ</span>';
@@ -403,6 +441,7 @@ function submitPhoneGateLogin(ev) {
     }
     loadData(false, true);
   }).withFailureHandler(function (err) {
+    state._gateSubmitting = false; // [UPDATED]
     if (btn) {
       btn.disabled = false;
       btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i><span>Xác thực &amp; Vào Sổ Quỹ</span>';
