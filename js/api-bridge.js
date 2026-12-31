@@ -1,5 +1,5 @@
 /**
- * Sổ Quản Lý Quỹ Lớp 9B — Cầu nối REST API (v10.5) // [UPDATED]
+ * Sổ Quản Lý Quỹ Lớp 9B — Cầu nối REST API (v10.6) // [UPDATED]
  * Tự động giả lập google.script.run khi chạy trên GitHub Pages,
  * và giữ nguyên google.script.run gốc nếu mở trực tiếp trong Apps Script.
  */

@@ -104,6 +104,18 @@ try {
     SERVER_INITIAL_DATA = JSON.parse(sdEl.textContent);
   }
 } catch (e) {}
+// [UPDATED] v10.6 Tắt màn hình chờ Trống Đồng mượt mà (giữ tối thiểu 850ms để không bị chớp)
+function hideSplashScreen_() {
+  var sp = document.getElementById('splashScreen');
+  if (!sp || sp.dataset.closing === '1') return;
+  sp.dataset.closing = '1';
+  var elapsed = Date.now() - (window._splashStartMs || 0);
+  var waitMs = Math.max(0, 850 - elapsed);
+  setTimeout(function () {
+    sp.classList.add('splash-hidden');
+    setTimeout(function () { sp.style.display = 'none'; }, 420);
+  }, waitMs);
+}
 function applyLoadedData(res, showToastMsg, opts) {
   if (!res || !res.success) {
     // [UPDATED] Nếu lần tải đầu (cache) trả về rỗng/thiếu success, tự động thử lại 1 lần bỏ qua cache
@@ -140,9 +152,11 @@ function applyLoadedData(res, showToastMsg, opts) {
     }
     safeRemoveStorage('9b_cache_v51');
     showPhoneGateOverlay_(false);
+    hideSplashScreen_(); // [UPDATED]
     return;
   }
   hidePhoneGateOverlay_();
+  hideSplashScreen_(); // [UPDATED]
   var _renderT0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
   var _prevData = state.data || {};
   var _isSilent = Boolean(opts && opts.silentPoll);
@@ -162,8 +176,8 @@ function applyLoadedData(res, showToastMsg, opts) {
   const pill = document.getElementById('connStatusPill');
   const mPill = document.getElementById('mobileConnStatusPill');
   const memCount = res.data.members ? res.data.members.length : 0;
-  const okTxt = 'v10.5 • Đã đồng bộ (' + memCount + ' TV)';
-  const mOkTxt = 'v10.5 • ' + memCount + ' TV';
+  const okTxt = 'v10.6 • Đã đồng bộ (' + memCount + ' TV)';
+  const mOkTxt = 'v10.6 • ' + memCount + ' TV';
   if (pill) {
     pill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700';
     pill.textContent = okTxt;
@@ -263,6 +277,7 @@ if (document.readyState === 'loading') {
   bootApp();
 }
 function showSyncError(msg) {
+  hideSplashScreen_(); // [UPDATED]
   const b = document.getElementById('syncErrorBanner');
   if (b) {
     document.getElementById('syncErrorDetail').textContent = String(msg || '') + (String(msg || '').indexOf('Ban Liên Lạc') === -1 ? ' (Nếu lỗi lặp lại, vui lòng liên hệ Ban Liên Lạc Lớp 9B để được hỗ trợ).' : '');
@@ -272,11 +287,11 @@ function showSyncError(msg) {
   const mPill = document.getElementById('mobileConnStatusPill');
   if (pill) {
     pill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700';
-    pill.textContent = 'v10.5 • Lỗi kết nối';
+    pill.textContent = 'v10.6 • Lỗi kết nối';
   }
   if (mPill) {
     mPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 shrink-0 mt-0.5';
-    mPill.textContent = 'v10.5 • Lỗi';
+    mPill.textContent = 'v10.6 • Lỗi';
   }
   toast(msg, 'error');
 }
