@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Sổ Quản Lý Quỹ Lớp 9B (1999 - 2023)</title>
+  <!-- [UPDATED] Favicon & Touch Icon (fix 404 /favicon.ico) -->
+  <link rel="icon" type="image/png" href="logo-9b.png">
+  <link rel="apple-touch-icon" href="logo-9b.png">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -14,7 +17,7 @@
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/theme.css?v=10.4">
+  <link rel="stylesheet" href="css/theme.css?v=10.5">
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
 
@@ -32,8 +35,9 @@
       <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#8b6318] via-[#f0cf65] to-[#8b6318]"></div>
       <div class="text-center space-y-1.5 pt-1">
         <div class="w-12 h-12 mx-auto rounded-full bg-[#9a742b]/15 border-2 border-[#c89f3c] flex items-center justify-center shadow-sm overflow-hidden">
-          <img id="gateLogoImg" src="" class="hidden w-full h-full object-cover" alt="Logo Lớp 9B">
-          <i id="gateLogoIcon" class="fa-solid fa-shield-halved text-lg text-[#9a742b]"></i>
+          <!-- [UPDATED] Hiển thị sẵn logo-9b.png ngay khi tải trang, tự fallback về icon nếu thiếu ảnh -->
+          <img id="gateLogoImg" src="logo-9b.png" onerror="this.classList.add('hidden');var ic=document.getElementById('gateLogoIcon');if(ic)ic.classList.remove('hidden');" class="w-full h-full object-cover" alt="Logo Lớp 9B">
+          <i id="gateLogoIcon" class="hidden fa-solid fa-shield-halved text-lg text-[#9a742b]"></i>
         </div>
         <h2 id="gateClassName" class="text-lg sm:text-xl font-extrabold text-[#4a320d] tracking-tight">Sổ Quỹ Lớp 9B (1999 - 2023)</h2>
         <p id="gateClassSlogan" class="text-xs text-slate-600 leading-relaxed px-1">Trân trọng chào đón thành viên Lớp 9B – Quảng Minh II. Vui lòng nhập SĐT để tra cứu Sổ Quỹ minh bạch của lớp.</p>
@@ -505,8 +509,9 @@
       <!-- Brand Header -->
       <div class="flex items-center gap-3.5 pb-4 border-b border-slate-100">
         <div id="sidebarLogoWrap" class="w-12 h-12 rounded-full bg-theme-soft border-2 border-theme flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
-          <img id="sidebarLogoImg" src="" alt="Logo" class="hidden w-full h-full object-cover">
-          <i id="sidebarLogoIcon" class="fa-solid fa-graduation-cap text-theme text-xl"></i>
+          <!-- [UPDATED] Hiển thị sẵn logo-9b.png ngay từ giây đầu tiên -->
+          <img id="sidebarLogoImg" src="logo-9b.png" onerror="this.classList.add('hidden');var ic=document.getElementById('sidebarLogoIcon');if(ic)ic.classList.remove('hidden');" alt="Logo Lớp 9B" class="w-full h-full object-cover">
+          <i id="sidebarLogoIcon" class="hidden fa-solid fa-graduation-cap text-theme text-xl"></i>
         </div>
         <div class="min-w-0">
           <h1 id="brandClassName" class="font-extrabold text-slate-800 text-base truncate">Lớp 9B</h1>
@@ -615,8 +620,9 @@
     <header class="no-print md:hidden bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-slate-200/80 px-3 py-2 flex items-center justify-between gap-2 w-full">
       <div class="flex items-center gap-2 min-w-0 flex-1">
         <div id="mobileLogoWrap" class="w-8 h-8 shrink-0 rounded-full bg-theme-soft border border-theme flex items-center justify-center overflow-hidden">
-          <img id="mobileLogoImg" src="" class="hidden w-full h-full object-cover">
-          <i id="mobileLogoIcon" class="fa-solid fa-graduation-cap text-theme text-xs"></i>
+          <!-- [UPDATED] Hiển thị sẵn logo-9b.png ngay từ giây đầu tiên -->
+          <img id="mobileLogoImg" src="logo-9b.png" onerror="this.classList.add('hidden');var ic=document.getElementById('mobileLogoIcon');if(ic)ic.classList.remove('hidden');" alt="Logo Lớp 9B" class="w-full h-full object-cover">
+          <i id="mobileLogoIcon" class="hidden fa-solid fa-graduation-cap text-theme text-xs"></i>
         </div>
         <div class="min-w-0">
           <h1 id="mobileClassName" class="font-extrabold text-slate-800 text-xs leading-tight truncate">Sổ Quỹ Lớp 9B</h1>
@@ -627,7 +633,7 @@
         <button onclick="openQrModal()" class="px-2.5 py-1.5 rounded-xl btn-theme text-[11px] font-bold flex items-center gap-1 whitespace-nowrap shadow-sm" title="Mã QR Nộp quỹ">
           <i class="fa-solid fa-qrcode"></i> <span>QR</span>
         </button>
-        <button onclick="loadData(true)" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0" title="Làm mới">
+        <button id="btnRefreshMobile" type="button" onclick="loadData(true)" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 disabled:opacity-50" title="Làm mới"><!-- [UPDATED] -->
           <i class="fa-solid fa-rotate text-xs"></i>
         </button>
         <button onclick="openPinModal()" id="mobileRoleBtn" class="px-2 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center gap-1 whitespace-nowrap shrink-0">
@@ -642,7 +648,7 @@
         <h2 id="pageTitle" class="text-2xl font-extrabold text-slate-800">Tổng quan Quỹ lớp</h2>
         <div class="flex items-center gap-2 mt-0.5">
           <p id="pageSubtitle" class="text-sm text-slate-500">Minh bạch tài chính, gắn kết tình bạn 9B (1999 - 2023)</p>
-          <span id="connStatusPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-700">v10.4 • Đang kết nối...</span>
+          <span id="connStatusPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-700">v10.5 • Đang kết nối...</span>
         </div>
       </div>
       <div class="flex items-center gap-3">
@@ -653,7 +659,7 @@
           <span class="w-4 h-4 rounded-full bg-theme inline-block border border-white shadow"></span>
           <span>Đổi màu</span>
         </button>
-        <button onclick="loadData(true)" class="px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 flex items-center gap-2 shadow-sm">
+        <button id="btnRefreshDesktop" type="button" onclick="loadData(true)" class="px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 flex items-center gap-2 shadow-sm disabled:opacity-50"><!-- [UPDATED] -->
           <i class="fa-solid fa-rotate text-xs"></i> <span>Làm mới</span>
         </button>
         <button type="button" id="desktopLogoutBtn" onclick="logoutPhoneGate()" title="Thoát phiên đăng nhập trên máy này" class="px-3.5 py-2.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-bold hover:bg-rose-100 flex items-center gap-1.5 shadow-sm transition">
@@ -672,7 +678,7 @@
             <p id="syncErrorDetail" class="mt-0.5 text-rose-700"></p>
           </div>
         </div>
-        <button onclick="loadData(true)" class="px-3.5 py-1.5 rounded-xl bg-rose-600 text-white font-bold hover:bg-rose-700">Thử kết nối lại</button>
+        <button id="btnRetrySync" type="button" onclick="loadData(true)" class="px-3.5 py-1.5 rounded-xl bg-rose-600 text-white font-bold hover:bg-rose-700 disabled:opacity-50">Thử kết nối lại</button><!-- [UPDATED] -->
       </div>
 
       <div id="zaloHintFooter" class="no-print px-4 py-2.5 rounded-2xl border border-amber-200/80 bg-amber-50/75 text-[11px] text-amber-900 flex flex-wrap items-center justify-between gap-2 shadow-sm">
@@ -690,7 +696,7 @@
           <p id="mobilePageSubtitle" class="text-[11px] text-slate-500 mt-0.5 leading-snug">Minh bạch tài chính, gắn kết tình bạn 9B (1999 - 2023)</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0 mt-0.5">
-          <span id="mobileConnStatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700">v10.4 • Đang nối...</span>
+          <span id="mobileConnStatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700">v10.5 • Đang nối...</span>
           <button type="button" id="mobileLogoutBtn" onclick="logoutPhoneGate()" title="Thoát / Đổi SĐT" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100"><i class="fa-solid fa-right-from-bracket mr-0.5"></i>Thoát</button>
         </div>
       </div>
@@ -3106,8 +3112,8 @@
   </div>
 
   <script id="server-data" type="application/json">{}</script>
-    <script src="js/config.js?v=10.4"></script>
-  <script src="js/api-bridge.js?v=10.4"></script>
-  <script src="js/app.js?v=10.4"></script>
+    <script src="js/config.js?v=10.5"></script>
+  <script src="js/api-bridge.js?v=10.5"></script>
+  <script src="js/app.js?v=10.5"></script>
 </body>
 </html>
