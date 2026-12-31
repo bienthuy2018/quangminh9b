@@ -1,0 +1,319 @@
+/* Sổ Quản Lý Quỹ Lớp 9B (1999 - 2023) — v10.4 Theme CSS */
+:root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --primary-soft: #f0fdfa;
+    }
+
+    * {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #f4f7fb;
+      color: #1e293b;
+    }
+
+    /* Các class sử dụng biến màu động */
+    .bg-theme { background-color: var(--primary) !important; }
+    .bg-theme-dark { background-color: var(--primary-dark) !important; }
+    .bg-theme-soft { background-color: var(--primary-soft) !important; }
+    .bg-theme-light { background-color: var(--primary-light) !important; }
+    .text-theme { color: var(--primary) !important; }
+    .border-theme { border-color: var(--primary) !important; }
+    .ring-theme:focus { --tw-ring-color: var(--primary) !important; }
+
+    .btn-theme {
+      background-color: var(--primary);
+      color: #ffffff;
+      transition: all 0.2s ease;
+    }
+    .btn-theme:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -6px var(--primary);
+    }
+
+    /* Card bo tròn nổi bật */
+    .glass-card {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glass-card:hover {
+      box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Thẻ QR nổi bật dưới thanh danh mục */
+    .qr-spotlight-card {
+      background: linear-gradient(145deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-radius: 1.35rem;
+      box-shadow: 0 14px 28px -10px var(--primary);
+    }
+
+    .nav-item.active {
+      background-color: var(--primary);
+      color: #ffffff !important;
+      box-shadow: 0 8px 18px -6px var(--primary);
+    }
+
+    .mobile-nav-item.active {
+      color: var(--primary) !important;
+      font-weight: 700;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
+
+    /* === v8.2.5 CHỦ ĐỀ HOÀNG KIM TRỐNG ĐỒNG (ẢNH NỀN TRỐNG ĐỒNG TRONG SUỐT CHUẨN PC & MOBILE) === */
+    :root {
+      --trongdong-bg-img: url("../assets/trong-dong-bg.png");
+    }
+    body.theme-trongdong {
+      background-color: #f6f1e4;
+      background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 95, 0.16), transparent 60%);
+      background-repeat: no-repeat;
+      background-position: center top;
+      background-size: 100% 520px;
+      color: #292218;
+      position: relative;
+    }
+    body.theme-trongdong::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-image: var(--trongdong-bg-img);
+      background-repeat: no-repeat;
+      background-position: center 52%;
+      background-size: min(90vw, 460px) min(90vw, 460px);
+      opacity: 0.16;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @media (min-width: 768px) {
+      body.theme-trongdong::before {
+        left: 288px;
+        background-position: center 52%;
+        background-size: min(56vw, 700px) min(56vw, 700px);
+      }
+    }
+    body.theme-trongdong aside,
+    body.theme-trongdong header,
+    body.theme-trongdong main {
+      position: relative;
+      z-index: 1;
+    }
+    body.theme-trongdong aside,
+    body.theme-trongdong header {
+      background-color: rgba(253, 250, 242, 0.94) !important;
+      border-color: #e4d6b5 !important;
+    }
+    body.theme-trongdong .glass-card {
+      background: linear-gradient(180deg, rgba(255, 253, 249, 0.93) 0%, rgba(250, 245, 232, 0.91) 100%);
+      border: 1px solid #dfd0ae;
+      box-shadow: 0 12px 28px -12px rgba(92, 68, 24, 0.16), inset 0 0 0 1px rgba(212, 175, 95, 0.22);
+    }
+    body.theme-trongdong .glass-card:hover {
+      box-shadow: 0 16px 34px -12px rgba(92, 68, 24, 0.22), inset 0 0 0 1px rgba(196, 154, 69, 0.38);
+    }
+    body.theme-trongdong .btn-theme {
+      background: linear-gradient(135deg, #b88c38 0%, #9a7124 55%, #7d5918 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -6px rgba(138, 100, 28, 0.55);
+    }
+    body.theme-trongdong .btn-theme:hover {
+      background: linear-gradient(135deg, #c69a44 0%, #a57a29 55%, #86601a 100%);
+    }
+    body.theme-trongdong .nav-item.active {
+      background: linear-gradient(135deg, #b88c38 0%, #8f671e 100%) !important;
+      box-shadow: 0 8px 18px -6px rgba(143, 103, 30, 0.5);
+    }
+    body.theme-trongdong .qr-spotlight-card {
+      background: linear-gradient(145deg, #1b222c 0%, #4b3d24 58%, #9a742b 100%);
+      border: 1px solid rgba(218, 184, 108, 0.55);
+      box-shadow: 0 14px 28px -10px rgba(75, 61, 36, 0.5);
+    }
+    body.theme-trongdong #membersTableWrap thead tr {
+      background: linear-gradient(90deg, #161f2b 0%, #4b3f2b 58%, #a68852 100%) !important;
+      color: #fdf9ee !important;
+      border-bottom: 1px solid #c9a659 !important;
+    }
+    body.theme-trongdong #membersTableWrap thead th {
+      color: #fdf9ee !important;
+    }
+    body.theme-trongdong #membersTableBody tr:not(.bg-neutral-950) {
+      background-color: rgba(255, 253, 248, 0.92);
+      border-left: 3px solid #c9a659;
+    }
+    body.theme-trongdong #membersTableBody tr:not(.bg-neutral-950):hover {
+      background-color: #faf3e1 !important;
+    }
+    .heritage-member-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 254, 251, 0.95) 0%, rgba(250, 244, 230, 0.94) 100%);
+      border: 1.5px solid #d5bf8e;
+      box-shadow: 0 12px 26px -12px rgba(92, 68, 24, 0.18), inset 0 0 0 3px rgba(255, 253, 248, 0.9), inset 0 0 0 4px rgba(196, 158, 78, 0.38);
+      overflow: hidden;
+    }
+    .heritage-member-card::after {
+      content: "";
+      position: absolute;
+      right: -34px;
+      bottom: -34px;
+      width: 145px;
+      height: 145px;
+      background-image: var(--trongdong-bg-img);
+      background-size: contain;
+      background-repeat: no-repeat;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+    .heritage-gold-btn {
+      background: linear-gradient(135deg, #d7b76e 0%, #b38939 55%, #946d23 100%);
+      color: #ffffff;
+      border: 1px solid #c7a050;
+      box-shadow: 0 4px 12px -4px rgba(148, 109, 35, 0.55);
+    }
+    .heritage-gold-btn:hover {
+      filter: brightness(1.05);
+    }
+    .heritage-gold-avatar {
+      background: linear-gradient(145deg, #f7ebd0 0%, #d4b062 58%, #9b7328 100%);
+      color: #5b3f0e;
+      box-shadow: inset 0 0 0 1.5px #fffdf7, 0 2px 6px -2px rgba(138, 100, 28, 0.38);
+    }
+    .heritage-phone-bar {
+      background: linear-gradient(135deg, #fbf3df 0%, #f1dfb7 55%, #e8ce96 100%);
+      border: 1.5px solid #b58838;
+      color: #3d2807;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 3px 10px -4px rgba(138, 100, 28, 0.32);
+    }
+
+    /* === v8.2.5 ĐỒNG BỘ TOÀN BỘ APP THEO NỀN TRỐNG ĐỒNG === */
+    body.theme-trongdong #heroBalanceCard {
+      background: linear-gradient(135deg, #161f2b 0%, #3d311d 52%, #926d27 100%) !important;
+      border: 1.5px solid rgba(226, 194, 118, 0.58);
+      box-shadow: 0 18px 36px -14px rgba(52, 38, 14, 0.55), inset 0 0 0 1px rgba(255, 243, 206, 0.14);
+    }
+    body.theme-trongdong #heroBalanceCard::before {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 240px;
+      height: 240px;
+      background-image: var(--trongdong-bg-img);
+      background-size: contain;
+      background-repeat: no-repeat;
+      filter: brightness(2.3) contrast(1.1);
+      opacity: 0.16;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @media (min-width: 768px) {
+      body.theme-trongdong #heroBalanceCard::before {
+        width: 330px;
+        height: 330px;
+        right: -30px;
+      }
+    }
+    body.theme-trongdong #heroBalanceCard > .absolute {
+      display: none;
+    }
+    body.theme-trongdong #heroBalanceCard > .relative {
+      z-index: 2;
+    }
+    body.theme-trongdong #kpiBalance {
+      color: #fdf3d0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+    body.theme-trongdong #mobileBottomNav,
+    body.theme-trongdong nav.fixed {
+      background-color: rgba(253, 250, 242, 0.97) !important;
+      border-color: #e4d6b5 !important;
+    }
+    body.theme-trongdong #tab-transactions thead tr,
+    body.theme-trongdong #tab-reports thead tr {
+      background: linear-gradient(90deg, #161f2b 0%, #4b3f2b 58%, #a68852 100%) !important;
+      color: #fdf9ee !important;
+    }
+    body.theme-trongdong #tab-transactions thead th,
+    body.theme-trongdong #tab-reports thead th {
+      color: #fdf9ee !important;
+    }
+    body.theme-trongdong .mobile-modal-box {
+      background: linear-gradient(180deg, #fffefb 0%, #faf5e8 100%);
+      border: 1px solid #dfd0ae;
+    }
+
+    .paid-seal-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 3px 5px rgba(105, 14, 14, 0.28));
+      flex-shrink: 0;
+    }
+
+    /* Print styling */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .glass-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+    }
+  
+    /* === v7.8 AUTO MOBILE / PC RESPONSIVE ENGINE === */
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      box-sizing: border-box;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    main, section, .glass-card { max-width: 100%; min-width: 0; }
+
+    @media (max-width: 767px) {
+      html { font-size: 13.5px; }
+      body.is-mobile .glass-card {
+        border-radius: 16px;
+        padding: 12px !important;
+      }
+      body.is-mobile main {
+        padding: 10px 10px 88px 10px !important;
+      }
+      body.is-mobile #dashboardCaptureArea { gap: 12px; }
+      body.is-mobile .kpi-value {
+        font-size: 1.15rem !important;
+        line-height: 1.3 !important;
+        word-break: break-word;
+      }
+      body.is-mobile .kpi-icon {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 0.85rem !important;
+        border-radius: 10px !important;
+      }
+      body.is-mobile .mobile-modal-box {
+        max-height: 88vh;
+        overflow-y: auto;
+        padding: 16px !important;
+        border-radius: 20px !important;
+      }
+      /* Prevent any wide input/select from pushing page horizontally */
+      body.is-mobile input, body.is-mobile select, body.is-mobile textarea {
+        max-width: 100%;
+        font-size: 14px;
+      }
+      body.is-mobile .min-w-\[200px\] { min-width: 100% !important; width: 100% !important; max-width: 100% !important; flex: 1 1 100% !important; }
+    }
