@@ -17,9 +17,21 @@
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/theme.css?v=10.5">
+  <link rel="stylesheet" href="css/theme.css?v=10.6">
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
+
+  <!-- [UPDATED] v10.6 MÀN HÌNH CHỜ TRỐNG ĐỒNG HOÀNG KIM NỔI -->
+  <div id="splashScreen" style="position:fixed;inset:0;z-index:120;background:#2a1d08;">
+    <div class="splash-logo-ring">
+      <img id="splashLogoImg" src="logo-9b.png" alt="Logo Lớp 9B Quảng Minh II" onerror="this.classList.add('hidden');var ic=document.getElementById('splashLogoIcon');if(ic)ic.classList.remove('hidden');">
+      <i id="splashLogoIcon" class="hidden fa-solid fa-graduation-cap text-[#f5d97e] text-3xl"></i>
+    </div>
+    <h1 class="text-xl sm:text-2xl font-extrabold text-[#f5d97e] tracking-tight mb-1.5">Sổ Quỹ Lớp 9B (1999 - 2023)</h1>
+    <p class="text-xs sm:text-sm text-[#e5d3a8] max-w-xs leading-relaxed mb-5">Trường Quảng Minh II • Đang kết nối máy chủ Sổ Quỹ minh bạch...</p>
+    <div class="splash-spinner"></div>
+  </div>
+  <script>window._splashStartMs=Date.now();setTimeout(function(){var s=document.getElementById("splashScreen");if(s&&!s.classList.contains("splash-hidden")){s.classList.add("splash-hidden");setTimeout(function(){s.style.display="none";},450);}},6000);</script>
 
   <!-- LOADING OVERLAY -->
   <div id="loadingOverlay" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[100] hidden items-center justify-center">
@@ -31,13 +43,13 @@
 
   <!-- [v8.8] CỔNG BẢO VỆ THÀNH VIÊN LỚP 9B (LỚP 1: NHẬP SĐT) -->
   <div id="phoneGateOverlay" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-gradient-to-br from-[#2a1d08] via-[#4a320d] to-[#1e1506] overflow-y-auto">
-    <div class="w-full max-w-md bg-[#fffdf7] border-2 border-[#d4af37]/70 rounded-3xl shadow-2xl p-5 sm:p-6 space-y-4 relative overflow-hidden">
+    <div class="w-full max-w-md bg-[#fffdf7] border-2 border-[#d4af37]/70 rounded-3xl shadow-2xl p-5 sm:p-6 space-y-4 relative z-10 overflow-hidden"><!-- [UPDATED] -->
       <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#8b6318] via-[#f0cf65] to-[#8b6318]"></div>
-      <div class="text-center space-y-1.5 pt-1">
-        <div class="w-12 h-12 mx-auto rounded-full bg-[#9a742b]/15 border-2 border-[#c89f3c] flex items-center justify-center shadow-sm overflow-hidden">
-          <!-- [UPDATED] Hiển thị sẵn logo-9b.png ngay khi tải trang, tự fallback về icon nếu thiếu ảnh -->
+      <div class="text-center space-y-2 pt-1">
+        <!-- [UPDATED] v10.6 Logo Trống Đồng vàng 9B cỡ lớn 80x80px phát sáng nổi trên bảng đăng nhập -->
+        <div class="gate-logo-ring mx-auto overflow-hidden">
           <img id="gateLogoImg" src="logo-9b.png" onerror="this.classList.add('hidden');var ic=document.getElementById('gateLogoIcon');if(ic)ic.classList.remove('hidden');" class="w-full h-full object-cover" alt="Logo Lớp 9B">
-          <i id="gateLogoIcon" class="hidden fa-solid fa-shield-halved text-lg text-[#9a742b]"></i>
+          <i id="gateLogoIcon" class="hidden fa-solid fa-shield-halved text-2xl text-[#f5d97e]"></i>
         </div>
         <h2 id="gateClassName" class="text-lg sm:text-xl font-extrabold text-[#4a320d] tracking-tight">Sổ Quỹ Lớp 9B (1999 - 2023)</h2>
         <p id="gateClassSlogan" class="text-xs text-slate-600 leading-relaxed px-1">Trân trọng chào đón thành viên Lớp 9B – Quảng Minh II. Vui lòng nhập SĐT để tra cứu Sổ Quỹ minh bạch của lớp.</p>
@@ -648,7 +660,7 @@
         <h2 id="pageTitle" class="text-2xl font-extrabold text-slate-800">Tổng quan Quỹ lớp</h2>
         <div class="flex items-center gap-2 mt-0.5">
           <p id="pageSubtitle" class="text-sm text-slate-500">Minh bạch tài chính, gắn kết tình bạn 9B (1999 - 2023)</p>
-          <span id="connStatusPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-700">v10.5 • Đang kết nối...</span>
+          <span id="connStatusPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-700">v10.6 • Đang kết nối...</span>
         </div>
       </div>
       <div class="flex items-center gap-3">
@@ -696,7 +708,7 @@
           <p id="mobilePageSubtitle" class="text-[11px] text-slate-500 mt-0.5 leading-snug">Minh bạch tài chính, gắn kết tình bạn 9B (1999 - 2023)</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0 mt-0.5">
-          <span id="mobileConnStatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700">v10.5 • Đang nối...</span>
+          <span id="mobileConnStatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700">v10.6 • Đang nối...</span>
           <button type="button" id="mobileLogoutBtn" onclick="logoutPhoneGate()" title="Thoát / Đổi SĐT" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100"><i class="fa-solid fa-right-from-bracket mr-0.5"></i>Thoát</button>
         </div>
       </div>
@@ -3112,8 +3124,8 @@
   </div>
 
   <script id="server-data" type="application/json">{}</script>
-    <script src="js/config.js?v=10.5"></script>
-  <script src="js/api-bridge.js?v=10.5"></script>
-  <script src="js/app.js?v=10.5"></script>
+    <script src="js/config.js?v=10.6"></script>
+  <script src="js/api-bridge.js?v=10.6"></script>
+  <script src="js/app.js?v=10.6"></script>
 </body>
 </html>
