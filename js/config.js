@@ -5,6 +5,6 @@
 window.QUY9B_CONFIG = {
   APP_VERSION: 'v10.4',
   // Thay bằng link triển khai Web App (/exec) của file Code_API.gs
-  GAS_API_URL: 'https://script.google.com/macros/s/AKfycbxIZ3wkFoBvqrdR8pKD4b1OJ8zGiNotZAp420LY2sDXdW9Gm2yW-j4yBQNM3viwtkw/exec',
+  GAS_API_URL: 'https://script.google.com/macros/s/AKfycbwUtQgGW0Ts5ymMzruVmd351i6NdB3TTcno4qHTJZ9fpPDCcM4WnjZar_Uiy6c6S0QU/exec',
   REQUEST_TIMEOUT_MS: 30000
 };
